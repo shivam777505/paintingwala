@@ -1,0 +1,20 @@
+// script.js
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Basic form client-side validation + friendly submit behavior
+const form = document.getElementById('contactForm');
+if(form){
+  form.addEventListener('submit', function(e){
+    // Basic required check
+    const name = form.querySelector('[name="name"]').value.trim();
+    const phone = form.querySelector('[name="phone"]').value.trim();
+    const message = form.querySelector('[name="message"]').value.trim();
+    if(!name || !phone || !message){
+      e.preventDefault();
+      alert('Please fill all fields before submitting.');
+      return false;
+    }
+    // If you're not using a server, you can switch the action to mailto or Formspree.
+    // Let the form submit normally to contact.php if hosted on PHP server.
+  });
+}
